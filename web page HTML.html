@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Virat Kohli - Cricket Profile</title>
+
+<style>
+  body { font-family: Arial, sans-serif; background: #0d0d0d; color: #fff; margin: 0; padding: 20px; }
+  header { text-align: center; padding: 20px; background: #1a1a1a; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 0 15px #00eaff; }
+  h2 { color: #00eaff; }
+  section { background: #1a1a1a; margin-top: 20px; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px #00eaff; }
+  .profile-img { width: 150px; height: 150px; border-radius: 50%; border: 3px solid #00eaff; display: block; margin: auto; background-size: cover; background-position: center; }
+  input { width: 90%; padding: 8px; border-radius: 5px; border: none; margin-top: 5px; margin-bottom: 10px; }
+  button { padding: 10px 15px; background: #00eaff; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+  button:hover { background: #0099bb; }
+  .result { margin-top: 10px; font-weight: bold; color: #00ffcc; }
+</style>
+
+<script>
+  function calcRunRate() {
+    let runs = parseFloat(document.getElementById("rr_runs").value);
+    let overs = parseFloat(document.getElementById("rr_overs").value);
+    if (isNaN(runs) || isNaN(overs) || overs === 0) {
+      document.getElementById("rr_result").innerText = "Please enter valid numbers.";
+      return;
+    }
+    let rr = (runs / overs).toFixed(2);
+    document.getElementById("rr_result").innerText = "Run Rate: " + rr;
+  }
+
+  function calcRequiredRR() {
+    let target = parseFloat(document.getElementById("req_target").value);
+    let scored = parseFloat(document.getElementById("req_scored").value);
+    let oversLeft = parseFloat(document.getElementById("req_overs").value);
+    if (isNaN(target) || isNaN(scored) || isNaN(oversLeft) || oversLeft === 0) {
+      document.getElementById("req_result").innerText = "Please enter valid numbers.";
+      return;
+    }
+    let remaining = target - scored;
+    let rr = (remaining / oversLeft).toFixed(2);
+    document.getElementById("req_result").innerText = "Required Run Rate: " + rr;
+  }
+
+  function calcStrikeRate() {
+    let runs = parseFloat(document.getElementById("sr_runs").value);
+    let balls = parseFloat(document.getElementById("sr_balls").value);
+    if (isNaN(runs) || isNaN(balls) || balls === 0) {
+      document.getElementById("sr_result").innerText = "Please enter valid numbers.";
+      return;
+    }
+    let sr = ((runs / balls) * 100).toFixed(2);
+    document.getElementById("sr_result").innerText = "Strike Rate: " + sr;
+  }
+</script>
+
+</head>
+<body>
+
+<header>
+  <h1>Virat Kohli</h1>
+  <p>Cricket Legend | Batting Maestro</p>
+</header>
+
+<section>
+  <h2>Player Photo</h2>
+  <div class="profile-img" style="background-image: url('https://wallpapercave.com/wp/wp14421777.jpg');"></div>
+  <p style="text-align:center;">Replace the URL above with the actual picture.</p>
+</section>
+
+<section>
+  <h2>Player Profile</h2>
+  <p>Virat Kohli is widely regarded as one of the greatest batters in the history of cricket. His mastery across formats, consistency under pressure and ability to chase big targets have been defining features of his career.</p>
+</section>
+
+<section>
+  <h2>Latest Stats – All Formats</h2>
+  <ul>
+    <li><strong>Test Matches:</strong> 123 matches, 9230 runs, highest score 254*, average ~46.85 :contentReference[oaicite:1]{index=1}</li>
+    <li><strong>ODIs:</strong> 306 matches, 14390+ runs, 52 centuries :contentReference[oaicite:2]{index=2}</li>
+    <li><strong>T20Is:</strong> 125 matches, 4188 runs, strike rate ~137.04 :contentReference[oaicite:3]{index=3}</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Cricket Skills</h2>
+  <ul>
+    <li>Batting: Elite technique, chase mastery, adaptability in all formats</li>
+    <li>Bowling: Occasional right-arm medium pace</li>
+    <li>Fielding: Excellent athleticism, top-level catcher and runner</li>
+    <li>Match Strategy: Leading from the front, pressure handling</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Cricket Calculators</h2>
+
+  <h3>Run Rate Calculator</h3>
+  <input id="rr_runs" placeholder="Enter runs scored">
+  <input id="rr_overs" placeholder="Enter overs faced">
+  <button onclick="calcRunRate()">Calculate</button>
+  <div id="rr_result" class="result"></div>
+
+  <h3>Required Run Rate</h3>
+  <input id="req_target" placeholder="Enter target score">
+  <input id="req_scored" placeholder="Enter runs scored">
+  <input id="req_overs" placeholder="Overs remaining">
+  <button onclick="calcRequiredRR()">Calculate</button>
+  <div id="req_result" class="result"></div>
+
+  <h3>Strike Rate Calculator</h3>
+  <input id="sr_runs" placeholder="Runs scored">
+  <input id="sr_balls" placeholder="Balls faced">
+  <button onclick="calcStrikeRate()">Calculate</button>
+  <div id="sr_result" class="result"></div>
+
+</section>
+
+<section>
+  <h2>Contact</h2>
+  <p>Email: virat@example.com</p>
+  <p>Instagram: @viratkohli</p>
+</section>
+
+</body>
+</html>
